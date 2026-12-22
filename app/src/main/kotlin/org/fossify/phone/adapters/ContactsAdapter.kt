@@ -420,6 +420,7 @@ class ContactsAdapter(
             }
 
             if (!activity.isDestroyed) {
+                itemContactImage.colorFilter = if (contact.photoUri.isEmpty()) android.graphics.ColorMatrixColorFilter(android.graphics.ColorMatrix().apply { setSaturation(0f) }) else null
                 SimpleContactsHelper(root.context).loadContactImage(contact.photoUri, itemContactImage, contact.getNameToDisplay())
             }
         }

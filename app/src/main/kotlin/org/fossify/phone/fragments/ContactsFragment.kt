@@ -41,6 +41,12 @@ class ContactsFragment(context: Context, attributeSet: AttributeSet) : MyViewPag
         super.onFinishInflate()
         binding = FragmentLettersLayoutBinding.bind(FragmentContactsBinding.bind(this).contactsFragment)
         innerBinding = LettersInnerBinding(binding)
+        binding.fragmentTitle.setText(R.string.contacts_tab)
+        binding.fragmentList.addItemDecoration(
+            androidx.recyclerview.widget.DividerItemDecoration(context, androidx.recyclerview.widget.DividerItemDecoration.VERTICAL).apply {
+                setDrawable(context.getDrawable(R.drawable.ios_divider)!!)
+            }
+        )
     }
 
     override fun setupFragment() {

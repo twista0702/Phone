@@ -42,6 +42,12 @@ class FavoritesFragment(context: Context, attributeSet: AttributeSet) : MyViewPa
         super.onFinishInflate()
         binding = FragmentLettersLayoutBinding.bind(FragmentFavoritesBinding.bind(this).favoritesFragment)
         innerBinding = LettersInnerBinding(binding)
+        binding.fragmentTitle.setText(R.string.favorites_tab)
+        binding.fragmentList.addItemDecoration(
+            androidx.recyclerview.widget.DividerItemDecoration(context, androidx.recyclerview.widget.DividerItemDecoration.VERTICAL).apply {
+                setDrawable(context.getDrawable(R.drawable.ios_divider)!!)
+            }
+        )
     }
 
     override fun setupFragment() {
