@@ -97,4 +97,12 @@
     -->
     <string name="recents_tab" translatable="false">Recents</string>
     <string name="keypad_tab" translatable="false">Keypad</string>
+    <string name="label_mute" translatable="false">Mute</string>
+    <string name="label_speaker" translatable="false">Speaker</string>
+    <string name="label_keypad" translatable="false">Keypad</string>
+    <string name="label_hold" translatable="false">Hold</string>
+    <string name="label_add_call" translatable="false">Add call</string>
+    <string name="label_manage" translatable="false">Manage</string>
+    <string name="label_swap" translatable="false">Swap</string>
+    <string name="label_merge" translatable="false">Merge</string>
 </resources>

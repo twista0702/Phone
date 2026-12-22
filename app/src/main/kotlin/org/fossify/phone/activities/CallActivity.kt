@@ -125,7 +125,40 @@ class CallActivity : SimpleActivity() {
         return false
     }
 
+    private fun addButtonLabels() {
+        val holder = binding.ongoingCallHolder
+        val labels = listOf(
+            binding.callToggleMicrophone to R.string.label_mute,
+            binding.callToggleSpeaker to R.string.label_speaker,
+            binding.callDialpad to R.string.label_keypad,
+            binding.callToggleHold to R.string.label_hold,
+            binding.callAdd to R.string.label_add_call,
+            binding.callManage to R.string.label_manage,
+            binding.callSwap to R.string.label_swap,
+            binding.callMerge to R.string.label_merge
+        ).map { (button, text) ->
+            val label = android.widget.TextView(this)
+            label.setText(text)
+            label.setTextColor(getProperTextColor())
+            val params = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams(-2, -2)
+            params.topToBottom = button.id
+            params.startToStart = button.id
+            params.endToEnd = button.id
+            holder.addView(label, params)
+            button to label
+        }
+
+        // Hide a label whenever its button is hidden
+        holder.viewTreeObserver.addOnPreDrawListener {
+            labels.forEach { (button, label) ->
+                if (label.visibility != button.visibility) label.visibility = button.visibility
+            }
+            true
+        }
+    }
+
     private fun initButtons() = binding.apply {
+        addButtonLabels()
         if (config.disableSwipeToAnswer) {
             callDraggable.beGone()
             callDraggableBackground.beGone()
@@ -213,8 +246,7 @@ class CallActivity : SimpleActivity() {
                 dialpadAsteriskHolder,
                 dialpadHashtagHolder
             ).forEach {
-                it.background = ResourcesCompat.getDrawable(resources, R.drawable.pill_background, theme)
-                it.background?.alpha = LOWER_ALPHA_INT
+                it.background = ResourcesCompat.getDrawable(resources, R.drawable.ios_dialpad_key, theme)
             }
 
             dialpad0Holder.setOnLongClickListener { dialpadPressed('+'); true }
@@ -884,7 +916,7 @@ class CallActivity : SimpleActivity() {
         }
     }
 
-    private fun getActiveButtonColor() = getProperPrimaryColor()
+    private fun getActiveButtonColor() = getProperTextColor()
 
     private fun getInactiveButtonColor() = getProperTextColor().adjustAlpha(0.10f)
 
