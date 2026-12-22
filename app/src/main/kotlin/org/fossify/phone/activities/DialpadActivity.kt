@@ -38,7 +38,6 @@ import org.fossify.commons.extensions.value
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.ContactsHelper
 import org.fossify.commons.helpers.KeypadHelper
-import org.fossify.commons.helpers.LOWER_ALPHA_INT
 import org.fossify.commons.helpers.MyContactsContentProvider
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.helpers.REQUEST_CODE_SET_DEFAULT_DIALER
@@ -137,8 +136,7 @@ class DialpadActivity : SimpleActivity() {
                 dialpadHashtagHolder
             ).forEach {
                 it.background =
-                    ResourcesCompat.getDrawable(resources, R.drawable.pill_background, theme)
-                it.background?.alpha = LOWER_ALPHA_INT
+                    ResourcesCompat.getDrawable(resources, R.drawable.ios_dialpad_key, theme)
             }
         }
 
@@ -210,7 +208,7 @@ class DialpadActivity : SimpleActivity() {
                 color = properPrimaryColor.getContrastColor()
             )
             dialpadCallButton.setImageDrawable(callIcon)
-            dialpadCallButton.background.applyColorFilter(properPrimaryColor)
+            dialpadCallButton.background.applyColorFilter(0xFF34C759.toInt())
 
             letterFastscroller.textColor = getProperTextColor().getColorStateList()
             letterFastscroller.pressedTextColor = properPrimaryColor
