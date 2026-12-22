@@ -6,7 +6,18 @@
     android:layout_height="match_parent">
 
     <org.fossify.commons.views.MyTextView
+        android:id="@+id/recents_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/activity_margin"
+        android:paddingEnd="@dimen/activity_margin"
+        android:text="@string/recents_tab"
+        android:textSize="34sp"
+        android:textStyle="bold" />
+
+    <org.fossify.commons.views.MyTextView
         android:id="@+id/recents_placeholder"
+        android:layout_below="@+id/recents_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
@@ -35,6 +46,7 @@
 
     <org.fossify.commons.views.MyRecyclerView
         android:id="@+id/recents_list"
+        android:layout_below="@+id/recents_title"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"

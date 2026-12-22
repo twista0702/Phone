@@ -498,7 +498,7 @@ class RecentCallsAdapter(
 
                 itemRecentsName.apply {
                     text = nameToShow
-                    setTextColor(textColor)
+                    setTextColor(if (call.type == Calls.MISSED_TYPE) missedCallColor else textColor)
                     setTextSize(TypedValue.COMPLEX_UNIT_PX, currentFontSize)
                     isSelected = true
                 }
@@ -595,7 +595,7 @@ class RecentCallsAdapter(
 
                 itemRecentsType.setImageDrawable(drawable)
 
-                overflowMenuIcon.beVisibleIf(showOverflowMenu)
+                overflowMenuIcon.visibility = android.view.View.INVISIBLE
                 overflowMenuIcon.drawable.apply {
                     mutate()
                     setTint(activity.getProperTextColor())

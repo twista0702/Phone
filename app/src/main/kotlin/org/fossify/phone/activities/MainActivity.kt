@@ -328,7 +328,7 @@ class MainActivity : SimpleActivity() {
         binding.mainTabsHolder.setBackgroundColor(bottomBarColor)
     }
 
-    private fun getInactiveTabIndexes(activeIndex: Int) = (0 until binding.mainTabsHolder.tabCount).filter { it != activeIndex }
+    private fun getInactiveTabIndexes(activeIndex: Int) = (0 until binding.mainTabsHolder.tabCount - 1).filter { it != activeIndex }
 
     private fun getSelectedTabDrawableIds(): List<Int> {
         val showTabs = config.showTabs
@@ -391,7 +391,7 @@ class MainActivity : SimpleActivity() {
 
                 // open the Recents tab if we got here by clicking a missed call notification
                 if (intent.action == Intent.ACTION_VIEW && config.showTabs and TAB_CALL_HISTORY > 0) {
-                    wantedTab = binding.mainTabsHolder.tabCount - 1
+                    wantedTab = binding.mainTabsHolder.tabCount - 2
                 }
 
                 binding.mainTabsHolder.getTabAt(wantedTab)?.select()
@@ -427,23 +427,38 @@ class MainActivity : SimpleActivity() {
             }
         }
 
+        binding.mainTabsHolder.newTab().setCustomView(R.layout.bottom_tablayout_item).apply {
+            tag = "keypad"
+            customView?.findViewById<ImageView>(R.id.tab_item_icon)?.setImageDrawable(
+                resources.getColoredDrawableWithColor(R.drawable.ic_dialpad_vector, getProperTextColor())
+            )
+            customView?.findViewById<TextView>(R.id.tab_item_label)?.text = getString(R.string.keypad_tab)
+            binding.mainTabsHolder.addTab(this, false)
+        }
+
         binding.mainTabsHolder.onTabSelectionChanged(
             tabUnselectedAction = {
-                updateBottomTabItemColors(it.customView, false, getDeselectedTabDrawableIds()[it.position])
+                if (it.tag != "keypad") {
+                    updateBottomTabItemColors(it.customView, false, getDeselectedTabDrawableIds()[it.position])
+                }
             },
             tabSelectedAction = {
+                if (it.tag == "keypad") {
+                    launchDialpad()
+                    binding.mainTabsHolder.getTabAt(binding.viewPager.currentItem)?.select()
+                    return@onTabSelectionChanged
+                }
                 getCurrentFragment()?.onSearchQueryChanged(binding.mainMenu.getCurrentQuery())
                 binding.viewPager.currentItem = it.position
                 updateBottomTabItemColors(it.customView, true, getSelectedTabDrawableIds()[it.position])
 
-                val lastPosition = binding.mainTabsHolder.tabCount - 1
+                val lastPosition = binding.mainTabsHolder.tabCount - 2
                 if (it.position == lastPosition && config.showTabs and TAB_CALL_HISTORY > 0) {
                     clearMissedCalls()
                 }
             }
         )
 
-        binding.mainTabsHolder.beGoneIf(binding.mainTabsHolder.tabCount == 1)
         storedShowTabs = config.showTabs
         storedStartNameWithSurname = config.startNameWithSurname
     }
@@ -462,7 +477,7 @@ class MainActivity : SimpleActivity() {
         val stringId = when (position) {
             0 -> R.string.contacts_tab
             1 -> R.string.favorites_tab
-            else -> R.string.call_history_tab
+            else -> R.string.recents_tab
         }
 
         return resources.getString(stringId)
@@ -529,7 +544,7 @@ class MainActivity : SimpleActivity() {
     private fun getDefaultTab(): Int {
         val showTabsMask = config.showTabs
         return when (config.defaultTab) {
-            TAB_LAST_USED -> if (config.lastUsedViewPagerPage < binding.mainTabsHolder.tabCount) config.lastUsedViewPagerPage else 0
+            TAB_LAST_USED -> if (config.lastUsedViewPagerPage < binding.mainTabsHolder.tabCount - 1) config.lastUsedViewPagerPage else 0
             TAB_CONTACTS -> 0
             TAB_FAVORITES -> if (showTabsMask and TAB_CONTACTS > 0) 1 else 0
             else -> {
